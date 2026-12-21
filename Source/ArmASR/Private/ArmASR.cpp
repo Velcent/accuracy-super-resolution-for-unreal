@@ -943,7 +943,7 @@ void FArmASRModule::StartupModule()
 
 	// We can't register the SceneViewExtension yet, as the Engine hasn't been initialized yet.
 	// Register a callback so that we do it later.
-	OnPostEngineInitHandle = FCoreDelegates::OnPostEngineInit.AddRaw(this, &FArmASRModule::OnPostEngineInit);
+	OnPostEngineInitHandle = FCoreDelegates::GetOnPostEngineInit().AddRaw(this, &FArmASRModule::OnPostEngineInit);
 }
 
 void FArmASRModule::ShutdownModule()
@@ -958,7 +958,7 @@ void FArmASRModule::ShutdownModule()
 #if WITH_EDITOR
 	FCoreUObjectDelegates::OnObjectPropertyChanged.Remove(OnObjectPropertyChangedHandle);
 #endif
-	FCoreDelegates::OnPostEngineInit.Remove(OnPostEngineInitHandle);
+	FCoreDelegates::GetOnPostEngineInit().Remove(OnPostEngineInitHandle);
 }
 
 void FArmASRModule::OnPostEngineInit()

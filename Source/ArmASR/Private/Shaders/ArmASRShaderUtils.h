@@ -94,12 +94,13 @@ struct TextureBulkData final : public FResourceBulkDataInterface
  */
 inline FVector4f SetupDeviceDepthToViewSpaceDepthParams(const FViewInfo& View)
 {
-	checkf(static_cast<int32>(ERHIZBuffer::IsInverted) != 0, TEXT("ZBuffer should be inverted."));
+	// Reversed-Z sudah dijamin engine; ERHIZBuffer deprecated/dihapus.
+	const FMatrix& ClipToView = View.ViewMatrices.GetClipToView();
 	return FVector4f(
 		-FLT_EPSILON,
 		View.NearClippingDistance,
-		View.ViewMatrices.GetInvProjectionMatrix().M[0][0],
-		View.ViewMatrices.GetInvProjectionMatrix().M[1][1]
+		ClipToView.M[0][0],
+		ClipToView.M[1][1]
 	);
 }
 

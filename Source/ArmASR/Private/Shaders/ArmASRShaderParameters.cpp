@@ -29,7 +29,7 @@ void FArmASRGlobalShader::ModifyCompilationEnvironment(const FGlobalShaderPermut
 	bool bUsingDxc = FDataDrivenShaderPlatformInfo::GetSupportsDxc(Parameters.Platform);
 	bool bIsD3DFXC = Parameters.Platform == EShaderPlatform::SP_PCD3D_SM5 && !bUsingDxc;
 	bool bIsD3DDXC = (Parameters.Platform == EShaderPlatform::SP_PCD3D_SM5 || Parameters.Platform == EShaderPlatform::SP_PCD3D_SM6) && bUsingDxc;
-	bool bIsHlslcc = FGenericDataDrivenShaderPlatformInfo::GetIsHlslcc(Parameters.Platform);
+	const bool bIsHlslcc = false; // HLSLCC sudah dihapus; GetIsHlslcc() selalu false
 	bool bUsingSM6 = IsFeatureLevelSupported(Parameters.Platform, ERHIFeatureLevel::SM6);
 	bool bIsPreviewPlatform = IsSimulatedPlatform(Parameters.Platform);
 

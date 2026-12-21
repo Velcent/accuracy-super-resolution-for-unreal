@@ -115,7 +115,7 @@ inline void SetComputeLuminancePyramidParameters(
 		AtomicDesc.SetNumSamples(1);
 		AtomicDesc.SetFlags(TexCreate_UAV | TexCreate_ShaderResource);
 
-		Atomic.Texture = RHICreateTexture(AtomicDesc);
+		Atomic.Texture = GraphBuilder.RHICmdList.CreateTexture(AtomicDesc);
 		Atomic.Texture->AddRef();
 
 		Atomic.RenderTarget = CreateRenderTarget(Atomic.Texture.GetReference(), TEXT("GlobalAtomicTextureRT"));

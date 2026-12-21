@@ -44,7 +44,8 @@ void ArmASRFXSystem::PostRenderOpaque(FRDGBuilder& GraphBuilder, TConstStridedVi
 {
 	if (CVarArmASRCreateReactiveMask.GetValueOnRenderThread() && (CVarArmASREnable.GetValueOnRenderThread()) && Views.Num() > 0)
 	{
-		FRHIUniformBuffer* ViewUniformBuffer = SceneUniformBuffer.GetBufferRHI(GraphBuilder);
+		// variabel ViewUniformBuffer dideklarasi tapi gak pernah dipakai di sisa fungsi itu (sisa-sisa kode FSR2).
+		// FRHIUniformBuffer* ViewUniformBuffer = GraphBuilder.GetUniformBufferRHI(SceneUniformBuffer.GetBuffer());
 
 		const FViewInfo& View = (FViewInfo&)(Views[0]);
 		const FSceneTextures* SceneTextures = ((FViewFamilyInfo*)View.Family)->GetSceneTexturesChecked();
